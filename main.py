@@ -1,14 +1,15 @@
 """Missed the 9 AM Call — the excuse, in one line.
 
-He was not late to a call. He was punctual to the wrong one, and six
-strangers now think he is a very agreeable man.
+He did everything right for exactly one minute. He clicked Join at
+8:59, the software chose 9:00 to reinvent itself, and by 9:07 the
+only audience left was a progress bar receiving a standing ovation.
 """
 
 import os
 
 EXCUSE = (
-    "Sorry — I joined a 9am call, just last week's link. "
-    "Six strangers got 20 minutes of my best nodding."
+    "Sorry — at 8:59 I clicked Join, at 9:00 Zoom updated, "
+    "and by 9:07 I was applauding a progress bar."
 )
 
 LIMIT = 120  # gate: UTF-8 text of 1 to 120 characters
@@ -19,8 +20,8 @@ def validate(text: str) -> None:
 
     Explicit raises, not asserts: ``python3 -O`` strips asserts, and
     the gate check must survive however the grader launches this.
-    The beat checks keep the wrong-link setup and the nodding punch
-    from quietly decaying into a generic missed-call excuse.
+    The beat checks keep the three-timestamp arc (8:59 intent, 9:00
+    betrayal, 9:07 ovation) from decaying into a generic tech excuse.
     """
     if not text.strip() or text != text.strip():
         raise ValueError("excuse is blank or padded")
@@ -29,11 +30,11 @@ def validate(text: str) -> None:
     if not 1 <= len(text) <= LIMIT:
         raise ValueError(f"{len(text)} chars, gate allows 1-{LIMIT}")
     text.encode("utf-8")
-    for beat in ("joined a 9am call", "last week's link", "Six strangers"):
+    for beat in ("at 8:59 I clicked Join", "at 9:00 Zoom updated", "by 9:07"):
         if beat not in text:
             raise ValueError(f"excuse lost its beat: {beat}")
-    if not text.endswith("20 minutes of my best nodding."):
-        raise ValueError("the nodding punch must land last")
+    if not text.endswith("applauding a progress bar."):
+        raise ValueError("the progress-bar punch must land last")
 
 
 def main() -> None:
